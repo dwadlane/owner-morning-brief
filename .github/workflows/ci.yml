@@ -1,0 +1,36 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # The three MCP servers sit next to this repo, so the default `node ../<repo>/dist/index.js` works.
+      - uses: actions/checkout@v4
+        with:
+          path: owner-morning-brief
+      - uses: actions/checkout@v4
+        with:
+          repository: dwadlane/servicem8-mcp
+          path: servicem8-mcp
+      - uses: actions/checkout@v4
+        with:
+          repository: dwadlane/myob-mcp
+          path: myob-mcp
+      - uses: actions/checkout@v4
+        with:
+          repository: dwadlane/gohighlevel-mcp-safe
+          path: gohighlevel-mcp-safe
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the three MCP servers
+        run: |
+          for repo in servicem8-mcp myob-mcp gohighlevel-mcp-safe; do
+            (cd "$repo" && npm ci && npm run build)
+          done
+      - name: Build and test the agent
+        working-directory: owner-morning-brief
+        run: |
+          npm ci
+          npm run build
+          npm test

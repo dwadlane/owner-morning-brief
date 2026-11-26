@@ -1,0 +1,47 @@
+{
+  "name": "owner-morning-brief",
+  "version": "0.1.0",
+  "description": "An agent that runs ServiceM8, MYOB and GoHighLevel MCP servers together and writes one plain-English morning brief for a trade business Owner.",
+  "main": "dist/index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "start": "node dist/index.js",
+    "brief": "node dist/index.js --deterministic"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-client",
+    "claude",
+    "ai-agent",
+    "servicem8",
+    "myob",
+    "gohighlevel",
+    "tradies",
+    "model-context-protocol"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "bin": {
+    "owner-morning-brief": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
