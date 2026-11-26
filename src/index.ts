@@ -72,7 +72,7 @@ async function main(argv: string[]): Promise<number> {
     } else {
       const data = await collectBriefData({ servicem8: conns.servicem8, myob: conns.myob, ghl: conns.ghl });
       for (const f of failures) if (!data.unavailable.some((u) => u.source === f.source)) data.unavailable.push(f);
-      markdown = renderBrief(data, { business, date, demo: SERVERS.every((s) => !process.env[s.keyEnv]) });
+      markdown = renderBrief(data, { business, date });
     }
     if (outFile) await writeFile(outFile, markdown);
     else process.stdout.write(markdown);

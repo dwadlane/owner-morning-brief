@@ -22,7 +22,7 @@ describe.skipIf(!ready)("real demo servers over stdio", () => {
     expect(data.unavailable).toEqual([]);
     expect(data.overdue?.total_overdue).toBeGreaterThan(0);
 
-    const md = renderBrief(data, { business: "Bright Spark Electrical", date: new Date(), demo: true });
+    const md = renderBrief(data, { business: "Bright Spark Electrical", date: new Date() });
     expect(md).toContain("## Stopped for You");
     expect(md).toContain("A$28,680");
   }, 30_000);

@@ -75,10 +75,4 @@ describe("brief assembly", () => {
     expect(md).not.toMatch(/[\u2013\u2014]/);
     expect(stripDashes("a \u2014 b \u2013 c")).toBe("a, b, c");
   });
-
-  it("adds the demo note only for demo runs", async () => {
-    const { data } = await brief();
-    expect(renderBrief(data, { business: "X", date, demo: true })).toContain("Demo data.");
-    expect(renderBrief(data, { business: "X", date })).not.toContain("Demo data.");
-  });
 });

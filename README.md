@@ -67,8 +67,6 @@ With no API keys, all three servers run on their built-in demo data. To point at
 
 To use real accounts, set each server's own credentials (see their READMEs). The agent passes your environment through and only turns on demo mode for a server that has no key.
 
-The GoHighLevel demo account ships as a plumbing business, so in demo mode its leads read differently from the electrical jobs. With live accounts all three describe your one business.
-
 ## The Two Modes
 
 **1. `--deterministic` (the default, no key needed).** The agent calls the tools directly and assembles the brief with code. Same data in, same brief out. If one server is down, that section says so and the rest still arrives.
@@ -104,7 +102,7 @@ We built this to hand off, not to push on.
 npm test
 ```
 
-25 tests: brief assembly and the Stopped for You section on mocked MCP clients, namespacing and the write-tool guard, the Claude loop with a mocked `fetch` (headers, 12 call cap, refused write tools), launch command parsing, and one integration test that spawns the three real demo servers over stdio. The integration test skips itself when a sibling `dist` folder is missing.
+24 tests: brief assembly and the Stopped for You section on mocked MCP clients, namespacing and the write-tool guard, the Claude loop with a mocked `fetch` (headers, 12 call cap, refused write tools), launch command parsing, and one integration test that spawns the three real demo servers over stdio. The integration test skips itself when a sibling `dist` folder is missing.
 
 CI checks out the three sibling repos next to this one, builds them, then builds and tests this repo on Node 22.
 
